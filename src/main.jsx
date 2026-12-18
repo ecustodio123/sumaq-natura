@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
-const STORE_URL = 'https://kafkatech.online/accesorios-kafka/stores?id=18'
+const STORE_URL = '/tienda'
+const isStore = window.location.pathname.replace(/\/$/, '') === STORE_URL
+const Tienda = React.lazy(() => import('./Tienda.jsx'))
 const WHATSAPP_NUMBER = '+51 997 686 671'
 const WHATSAPP_MESSAGE = 'Hola, quisiera recibir más información sobre los productos de Sumaq Natura'
 const WHATSAPP_URL = `https://wa.me/51997686671?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
@@ -12,10 +14,10 @@ const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100063477376433'
 
 const navigation = [
-  ['Inicio', '#inicio'],
-  ['Productos', '#productos'],
-  ['Nosotros', '#nosotros'],
-  ['Contacto', '#contacto'],
+  ['Inicio', '/#inicio'],
+  ['Productos', '/#productos'],
+  ['Nosotros', '/#nosotros'],
+  ['Contacto', '/#contacto'],
 ]
 
 const categories = [
@@ -75,7 +77,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="brand" href="#inicio" aria-label="Sumaq Natura, inicio" onClick={() => setMenuOpen(false)}>
+        <a className="brand" href="/#inicio" aria-label="Sumaq Natura, inicio" onClick={() => setMenuOpen(false)}>
           <img src="/logo.svg" width="200" height="56" alt="Sumaq Natura" />
         </a>
         <button className="menu-toggle" ref={toggleRef} type="button" onClick={() => setMenuOpen(!menuOpen)}
@@ -86,9 +88,9 @@ function Header() {
           <div className="nav-links">
             {navigation.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </div>
-          <ExternalLink className="button button-green header-cta" href={STORE_URL} onClick={() => setMenuOpen(false)}>
+          <a className="button button-green header-cta" aria-current={isStore ? 'page' : undefined} href={STORE_URL} onClick={() => setMenuOpen(false)}>
             <Icon name="bag" /> Tienda virtual
-          </ExternalLink>
+          </a>
         </nav>
       </div>
     </header>
@@ -104,7 +106,7 @@ function Hero() {
           <h1 id="hero-title">Naturaleza que <em>inspira bienestar.</em></h1>
           <p className="hero-description">Descubre nuestra selección de vitaminas, suplementos nutricionales y productos naturales para complementar tu alimentación y acompañarte en tu rutina diaria.</p>
           <div className="actions">
-            <ExternalLink className="button button-green" href={STORE_URL}>Explorar productos</ExternalLink>
+            <a className="button button-green" href={STORE_URL}>Explorar productos</a>
             <ExternalLink className="button button-outline" href={WHATSAPP_URL}><Icon name="whatsapp" /> Contáctanos por WhatsApp</ExternalLink>
           </div>
           <p className="hero-location"><Icon name="pin" /> San Juan de Miraflores, Lima</p>
@@ -134,7 +136,7 @@ function Catalog() {
                 <div className="category-copy">
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  <ExternalLink className="text-link" href={STORE_URL} aria-label={`Ver categoría: ${title}`}>Ver categoría</ExternalLink>
+                  <a className="text-link" href={STORE_URL} aria-label={`Ver categoría: ${title}`}>Ver categoría</a>
                 </div>
               </article>
             ))}
@@ -155,7 +157,7 @@ function Catalog() {
                 <div className="product-copy">
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  <ExternalLink className="text-link" href={STORE_URL} aria-label={`Ver en tienda: ${title}`}>Ver en tienda</ExternalLink>
+                  <a className="text-link" href={STORE_URL} aria-label={`Ver en tienda: ${title}`}>Ver en tienda</a>
                 </div>
               </article>
             ))}
@@ -208,7 +210,7 @@ function StoreBanner() {
           <p className="eyebrow"><span /> Tienda virtual</p>
           <h2 id="store-title">Encuentra tu próximo <em>aliado de bienestar.</em></h2>
           <p>Explora nuestro catálogo y descubre nuestra selección de vitaminas, suplementos y productos naturales.</p>
-          <ExternalLink className="button button-cream" href={STORE_URL}><Icon name="bag" /> Visitar tienda virtual</ExternalLink>
+          <a className="button button-cream" href={STORE_URL}><Icon name="bag" /> Visitar tienda virtual</a>
         </div>
         <img src="/images/suplementos.webp" width="768" height="512" loading="lazy" alt="Composición ilustrativa de frascos de suplementos sobre piedra" />
       </div>
@@ -252,13 +254,13 @@ function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <a className="brand" href="#inicio"><img src="/logo-claro.svg" width="200" height="56" alt="Sumaq Natura" /></a>
+            <a className="brand" href="/#inicio"><img src="/logo-claro.svg" width="200" height="56" alt="Sumaq Natura" /></a>
             <p>Vitaminas, suplementos nutricionales y productos naturales para acompañarte en tu rutina diaria.</p>
           </div>
           <nav aria-label="Navegación al pie de página">
             <h2>Explora</h2>
             {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-            <ExternalLink href={STORE_URL}>Tienda virtual</ExternalLink>
+            <a href={STORE_URL}>Tienda virtual</a>
           </nav>
           <address>
             <h2>Contacto</h2>
@@ -278,20 +280,35 @@ function Footer() {
 }
 
 function App() {
+  useEffect(() => {
+    // On a direct visit the browser can resolve the fragment before React mounts.
+    if (!isStore && window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
+
   return (
     <div id="inicio">
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido">
-        <Hero />
-        <Catalog />
-        <About />
-        <Wellness />
-        <StoreBanner />
-        <Contact />
+        {isStore ? (
+          <React.Suspense fallback={<p className="wrap section" role="status">Cargando tienda…</p>}>
+            <Tienda />
+          </React.Suspense>
+        ) : (
+          <>
+            <Hero />
+            <Catalog />
+            <About />
+            <Wellness />
+            <StoreBanner />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
-      <ExternalLink className="whatsapp-float" href={WHATSAPP_URL} aria-label="Contáctanos por WhatsApp"><Icon name="whatsapp" /></ExternalLink>
+      {!isStore && <ExternalLink className="whatsapp-float" href={WHATSAPP_URL} aria-label="Contáctanos por WhatsApp"><Icon name="whatsapp" /></ExternalLink>}
     </div>
   )
 }

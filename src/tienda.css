@@ -1,0 +1,13 @@
+.site-header { z-index: 60; }
+#contenido { --kafka-commerce-host-header-offset: 87px; }
+
+@media (max-width: 54rem) {
+  #contenido { --kafka-commerce-host-header-offset: 73px; }
+}
+
+/* Kafka 0.3 displays product details inline. */
+.kc-commerce-root .kc-product-card { background: var(--white); border-radius: 6px; }
+.kc-commerce-root .kc-product-card__image { object-fit: contain; }
+.kc-commerce-root .kc-product-card__description { white-space: normal; overflow-wrap: anywhere; }
+.kc-commerce-root .kc-product-card:hover { border-color: var(--olive); }
+.kc-commerce-root button:focus-visible { outline-offset: -3px; }

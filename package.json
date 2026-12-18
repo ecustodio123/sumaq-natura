@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/store-entry.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ecustodio123/kafka-commerce": "^0.3.0",
+    "@supabase/supabase-js": "^2.120.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
