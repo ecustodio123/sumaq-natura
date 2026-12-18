@@ -4,22 +4,33 @@ Sitio React 19 con Vite y npm. La portada está en `/` y Kafka Commerce en `/tie
 
 ## Instalación
 
-Usa Node 22 según `.node-version`. El archivo `.npmrc` del proyecto dirige el scope
-`@ecustodio123` a GitHub Packages. Si ya tienes acceso en tu configuración de usuario,
-consérvalo. Comprueba el acceso con `npm view @ecustodio123/kafka-commerce version`.
+Usa Node 22 según `.node-version`. El archivo `.npmrc` del proyecto dirige
+`@ecustodio123` a GitHub Packages y lee `GITHUB_TOKEN` del entorno de npm.
+Usa un token clásico de GitHub con `read:packages` y acceso al paquete privado.
+No lo incluyas en archivos del repositorio ni uses un prefijo `VITE_`.
 
-En CI, guarda `GITHUB_TOKEN` como secreto de instalación con lectura de paquetes
-(`read:packages`) y acceso al paquete privado. Configura el siguiente valor literal
-en el archivo de usuario `~/.npmrc` del entorno de compilación antes de instalar.
-En un agente limpio puedes ejecutar este bloque como comando de instalación.
+Para instalar localmente desde zsh sin guardar el token en el historial, usa
+el siguiente bloque si no tienes ya la variable exportada.
 
-```sh
-printf '%s\n' '//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}' >> "$HOME/.npmrc"
-npm ci
+```zsh
+(
+  read -rs 'GITHUB_TOKEN?Token de lectura de GitHub Packages: '
+  export GITHUB_TOKEN
+  npm ci
+)
 ```
 
-Nunca uses un prefijo VITE_ para el token. Si la plataforma instala dependencias
-automáticamente, configura su paso de instalación para que incluya la autenticación.
+## Cloudflare Pages
+
+En el proyecto `sumaq-natura`, configura en **Settings → Variables and Secrets**
+el entorno **Production** antes de lanzar un build de `main`.
+
+- Guarda `GITHUB_TOKEN` como secreto cifrado. Pages ejecuta `npm clean-install`
+  antes del comando de build. Definir el token dentro del comando llega tarde.
+- Añade las cinco variables públicas indicadas a continuación.
+- Usa `npm run build` como comando y `dist` como directorio de salida.
+- Para previews de confianza, configura ese entorno por separado. Evita compartir
+  secretos con ramas que puedan ejecutar código de terceros.
 
 ## Configuración pública
 
