@@ -53,7 +53,6 @@ a Contacto. Sin teléfono válido se omite el checkout por WhatsApp.
 
 Ejecuta `npm run dev` en desarrollo. Para validar la salida usa `npm run build`
 y `npm run preview`. Publica el contenido de `dist/` en la raíz del dominio.
-El build genera también `tienda/index.html` para servidores estáticos. Si el
-hosting no resuelve índices de directorios o añade una barra final, configura
-una reescritura interna de `/tienda` a `/tienda/index.html` con estado 200.
-Comprueba la recarga directa y el regreso a `/#productos`.
+El build genera también `tienda.html` para que Cloudflare Pages sirva
+`/tienda` sin añadir una barra final. Comprueba la recarga directa
+y el regreso a `/#productos`.

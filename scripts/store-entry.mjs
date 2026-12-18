@@ -1,5 +1,4 @@
-// Serve direct visits on static hosts without SPA rewrites.
-import { copyFile, mkdir } from 'node:fs/promises'
+// Cloudflare Pages serves tienda.html at /tienda without a trailing slash.
+import { copyFile } from 'node:fs/promises'
 
-await mkdir('dist/tienda', { recursive: true })
-await copyFile('dist/index.html', 'dist/tienda/index.html')
+await copyFile('dist/index.html', 'dist/tienda.html')
